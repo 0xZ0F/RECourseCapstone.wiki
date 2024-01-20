@@ -25,7 +25,7 @@ Every packet is prefixed with the header.
 
 ### Hello
 
-#### Request
+#### Request:
 No data.
 
 #### Response
