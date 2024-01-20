@@ -82,6 +82,24 @@ For the response, an item is defined as the following fields together:
 
 Items are put sequentially one after another up to the length of `DataLen` in the header.
 
+## Search Store Inventory
+
+Search items for sale.
+
+### Request
+
+| Flag | QueryLen | Query |
+| ---- | -------- | ----- |
+| 1 Byte | 2 Bytes | `QueryLen` Bytes |
+
+* `Flag` - Type of query such as search by name, description, etc.
+* `QueryLen` - Length of the `Query` string.
+* `Query` - Query string.
+
+### Response
+
+Same format as [Store Inventory](@Store-Inventory).
+
 ## Client Inventory
 
 Get a list of items the client currently has.
