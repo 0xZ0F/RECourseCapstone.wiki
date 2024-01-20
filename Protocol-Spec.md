@@ -26,6 +26,7 @@ Every packet is prefixed with the header.
 ### Hello
 
 #### Request:
+
 No data.
 
 #### Response
@@ -33,3 +34,23 @@ No data.
 | SID |
 | --- |
 | 2 Bytes |
+
+### Check Balance
+
+Check your balance.
+
+#### Request
+
+| Flag |
+| ---- |
+| 1 Byte |
+
+* `Flag` - What format to receive the flag in. For example, pretty may be a string of `$100.00` and raw may be a float of `100.00`.
+
+#### Response
+| Len | Data |
+| --- | ---- |
+| 1 Byte | `Len` Bytes |
+
+* `Len` - Length of the data.
+* `Data` - Balance in the format specified by `Flag` in the request.
