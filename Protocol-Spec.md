@@ -65,9 +65,9 @@ No data.
 
 ### Response
 
-| ID | NameLen | Name | DescLen | Desc | ... |
-| -- | ------- | ---- | ------- | ---- | --- |
-| 2 Bytes | 1 Byte | `NameLen` Bytes | 2 Bytes | `DescLen` Bytes | Next Item ... |
+| ID | NameLen | Name | DescLen | Desc | BuyPrice | SellPrice | Available | ... |
+| -- | ------- | ---- | ------- | ---- | -------- | --------- | --------- | --- |
+| 2 Bytes | 1 Byte | `NameLen` Bytes | 2 Bytes | `DescLen` Bytes | 2 Bytes | 2 Bytes | 4 Bytes | Next Item ... |
 
 For the response, an item is defined as the following fields together:
 
@@ -75,7 +75,10 @@ For the response, an item is defined as the following fields together:
 * `NameLen` - Length of the item's name.
 * `Name` - Item's name.
 * `DescLen` - Length of the item's description.
-* `Desk` - Item's description.
+* `Desc` - Item's description.
+* `BuyPrice` - Cost to buy the item.
+* `SellPrice` - Cost to sell the item.
+* `Available` - Number of items in stock.
 
 Items put sequentially one after another up to the length of `DataLen` in the header.
 
@@ -85,4 +88,40 @@ Buy an item from the store.
 
 ### Request
 
-| Len | Item
+| ItemID |
+| ------ |
+| 2 Bytes |
+
+* `ItemID` - ID of the item to buy.
+
+### Response
+
+| Status |
+| ------ |
+| 1 Byte |
+
+* `Status` - Status of the buy such as success, failure, not in stock, etc.
+
+It's recommended the client retrieves their balance again after a successful buy.
+
+## Sell
+
+Sell an item if you have one.
+
+### Request
+
+| ItemID |
+| ------ |
+| 2 Bytes |
+
+* `ItemID` - ID of the item to sell.
+
+### Response
+
+| Status |
+| ------ |
+| 1 Byte |
+
+* `Status` - Status of the sell such as success, failure, etc.
+
+It's recommended the client retrieves their balance again after a successful sell.
