@@ -10,7 +10,7 @@ Client --- CMD --> Server
 Client <-- ... --> Server  
 Client -- Exit --> Server  
 
-### Header
+## Header
 
 Every packet is prefixed with the header.
 
@@ -23,23 +23,23 @@ Every packet is prefixed with the header.
 * `SID` - Session ID. Zero if one has not been provided.
 * `Data` - Data for the type of packet sent.
 
-### Hello
+## Hello
 
-#### Request:
+### Request:
 
 No data.
 
-#### Response
+### Response
 
 | SID |
 | --- |
 | 2 Bytes |
 
-### Check Balance
+## Check Balance
 
 Check your balance.
 
-#### Request
+### Request
 
 | Flag |
 | ---- |
@@ -47,7 +47,7 @@ Check your balance.
 
 * `Flag` - What format to receive the flag in. For example, pretty may be a string of `$100.00` and raw may be a float of `100.00`.
 
-#### Response
+### Response
 | Len | Data |
 | --- | ---- |
 | 1 Byte | `Len` Bytes |
