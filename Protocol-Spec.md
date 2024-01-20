@@ -54,3 +54,35 @@ Check your balance.
 
 * `Len` - Length of the data.
 * `Data` - Balance in the format specified by `Flag` in the request.
+
+## Store
+
+Get list of items for sale and their prices.
+
+### Request
+
+No data.
+
+### Response
+
+| ID | NameLen | Name | DescLen | Desc | ... |
+| -- | ------- | ---- | ------- | ---- | --- |
+| 2 Bytes | 1 Byte | `NameLen` Bytes | 2 Bytes | `DescLen` Bytes | Next Item ... |
+
+For the response, an item is defined as the following fields together:
+
+* `ID` - Item ID.
+* `NameLen` - Length of the item's name.
+* `Name` - Item's name.
+* `DescLen` - Length of the item's description.
+* `Desk` - Item's description.
+
+Items put sequentially one after another up to the length of `DataLen` in the header.
+
+## Buy
+
+Buy an item from the store.
+
+### Request
+
+| Len | Item
