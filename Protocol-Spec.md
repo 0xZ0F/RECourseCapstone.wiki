@@ -98,7 +98,7 @@ Search items for sale.
 
 ### Response
 
-Same format as [Store Inventory](@Store-Inventory).
+Same format as Store Inventory.
 
 ## Client Inventory
 
