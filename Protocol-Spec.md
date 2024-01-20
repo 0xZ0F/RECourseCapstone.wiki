@@ -23,12 +23,12 @@ Every packet is prefixed with the header.
 * `SID` - Session ID. Zero if one has not been provided.
 * `Data` - Data for the type of packet sent.
 
-## Hello
+### Hello
 
-### Request
+#### Request
 No data.
 
-### Response
+#### Response
 
 | SID |
 | --- |
