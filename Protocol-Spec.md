@@ -55,9 +55,9 @@ Check your balance.
 * `Len` - Length of the data.
 * `Data` - Balance in the format specified by `Flag` in the request.
 
-## Store
+## Store Inventory
 
-Get list of items for sale and their prices.
+Get list of items for sale and information about them.
 
 ### Request
 
@@ -80,7 +80,30 @@ For the response, an item is defined as the following fields together:
 * `SellPrice` - Cost to sell the item.
 * `Available` - Number of items in stock.
 
-Items put sequentially one after another up to the length of `DataLen` in the header.
+Items are put sequentially one after another up to the length of `DataLen` in the header.
+
+## Client Inventory
+
+Get a list of items the client currently has.
+
+### Request
+
+No data.
+
+### Response
+
+| ID | NameLen | Name | DescLen | Desc | Amount | ... |
+| -- | ------- | ---- | ------- | ---- | ------ | --- |
+| 2 Bytes | 1 Byte | `NameLen` Bytes | 2 Bytes | `DescLen` Bytes | 2 Bytes | Next Item ... |
+
+* `ID` - Item ID.
+* `NameLen` - Length of the item's name.
+* `Name` - Item's name.
+* `DescLen` - Length of the item's description.
+* `Desc` - Item's description.
+* `Amount` - Number of this item owned.
+
+Items are put sequentially one after another up to the length of `DataLen` in the header.
 
 ## Buy
 
