@@ -65,20 +65,20 @@ No data.
 
 ### Response
 
-| ID | NameLen | Name | DescLen | Desc | BuyPrice | SellPrice | Available | ... |
-| -- | ------- | ---- | ------- | ---- | -------- | --------- | --------- | --- |
-| 2 Bytes | 1 Byte | `NameLen` Bytes | 2 Bytes | `DescLen` Bytes | 2 Bytes | 2 Bytes | 4 Bytes | Next Item ... |
+| ID | NameLen | DescLen | BuyPrice | SellPrice | Available | Name | Desc | ... |
+| -- | ------- | ------- | -------- | --------- | --------- | ---- | ---- | --- |
+| 2 Bytes | 1 Byte | 2 Bytes | 2 Bytes | 2 Bytes | 4 Bytes | `NameLen` Bytes | `DescLen` Bytes | Next Item ... |
 
 For the response, an item is defined as the following fields together:
 
 * `ID` - Item ID.
 * `NameLen` - Length of the item's name.
-* `Name` - Item's name.
 * `DescLen` - Length of the item's description.
-* `Desc` - Item's description.
 * `BuyPrice` - Cost to buy the item.
 * `SellPrice` - Cost to sell the item.
 * `Available` - Number of items in stock.
+* `Name` - Item's name.
+* `Desc` - Item's description.
 
 Items are put sequentially one after another up to the length of `DataLen` in the header.
 
