@@ -110,9 +110,9 @@ No data.
 
 ### Response
 
-| ID | NameLen | Name | DescLen | Desc | Amount | ... |
-| -- | ------- | ---- | ------- | ---- | ------ | --- |
-| 2 Bytes | 1 Byte | `NameLen` Bytes | 2 Bytes | `DescLen` Bytes | 2 Bytes | Next Item ... |
+| ID | NameLen | DescLen | Amount | Name | Desc | ... |
+| -- | ------- | ------- | ------ | ---- | ---- | --- |
+| 2 Bytes | 1 Byte | 2 Bytes | 4 Bytes | `NameLen` Bytes | `DescLen` Bytes | Next Item ... |
 
 * `ID` - Item ID.
 * `NameLen` - Length of the item's name.
