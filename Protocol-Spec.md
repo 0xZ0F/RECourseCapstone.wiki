@@ -14,12 +14,13 @@ Client -- Exit --> Server
 
 Every packet is prefixed with the header.
 
-| DataLen | Type | SID | Data |
-| ------- | ---- | --- | ---- |
-| 2 Bytes | 1 Byte | 4 Bytes | `DataLen` Bytes |
+| DataLen | Type | Status | SID | Data |
+| ------- | ---- | ------ | --- | ---- |
+| 2 Bytes | 1 Byte | 1 Byte | 4 Bytes | `DataLen` Bytes |
 
 * `DataLen` - Length of the data.
 * `Type` - Type of packet being sent.
+* `Status` - Used to denote success or errors.
 * `SID` - Session ID. Zero if one has not been provided.
 * `Data` - Data for the type of packet sent.
 
