@@ -33,7 +33,7 @@ No data.
 
 | SID |
 | --- |
-| 2 Bytes |
+| 4 Bytes |
 
 ## Check Balance
 
